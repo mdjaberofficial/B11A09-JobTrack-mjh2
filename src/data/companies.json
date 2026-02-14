@@ -1,0 +1,370 @@
+[
+  {
+    "id": 1,
+    "name": "TechCorp Solutions",
+    "logo": "https://images.unsplash.com/photo-1549924231-f129b911e442?w=200&h=200&fit=crop",
+    "location": "San Francisco, CA",
+    "website": "https://techcorp.example.com",
+    "industry": "Software Development",
+    "jobs": [
+      {
+        "id": 101,
+        "title": "Senior Frontend Developer",
+        "bannerImage": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop",
+        "location": "Remote",
+        "salary": "$120,000 - $160,000",
+        "jobType": "Full-time",
+        "description": "We're looking for an experienced Frontend Developer to join our team and help build amazing user experiences with React and TypeScript.",
+        "requirements": [
+          "5+ years of experience with React and TypeScript",
+          "Strong understanding of modern web technologies",
+          "Experience with state management (Redux, Context API)",
+          "Excellent problem-solving skills",
+          "Bachelor's degree in Computer Science or related field"
+        ]
+      },
+      {
+        "id": 102,
+        "title": "DevOps Engineer",
+        "bannerImage": "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=800&h=400&fit=crop",
+        "location": "San Francisco, CA",
+        "salary": "$130,000 - $170,000",
+        "jobType": "Full-time",
+        "description": "Join our infrastructure team to build and maintain scalable cloud solutions using AWS and Kubernetes.",
+        "requirements": [
+          "3+ years of DevOps experience",
+          "Expert knowledge of AWS services",
+          "Experience with Docker and Kubernetes",
+          "Strong scripting skills (Python, Bash)",
+          "CI/CD pipeline experience"
+        ]
+      },
+      {
+        "id": 103,
+        "title": "UX/UI Designer",
+        "bannerImage": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=400&fit=crop",
+        "location": "Hybrid",
+        "salary": "$90,000 - $120,000",
+        "jobType": "Full-time",
+        "description": "Create beautiful and intuitive user experiences for our product suite.",
+        "requirements": [
+          "3+ years of UX/UI design experience",
+          "Proficiency in Figma and Adobe Creative Suite",
+          "Strong portfolio demonstrating user-centered design",
+          "Understanding of design systems",
+          "Excellent communication skills"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "DataFlow Analytics",
+    "logo": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&h=200&fit=crop",
+    "location": "New York, NY",
+    "website": "https://dataflow.example.com",
+    "industry": "Data Analytics",
+    "jobs": [
+      {
+        "id": 201,
+        "title": "Data Scientist",
+        "bannerImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop",
+        "location": "New York, NY",
+        "salary": "$140,000 - $180,000",
+        "jobType": "Full-time",
+        "description": "Help us extract meaningful insights from complex datasets using machine learning and statistical analysis.",
+        "requirements": [
+          "PhD or Master's in Data Science, Statistics, or related field",
+          "5+ years of experience in data analysis and machine learning",
+          "Proficiency in Python, R, and SQL",
+          "Experience with TensorFlow or PyTorch",
+          "Strong communication and visualization skills"
+        ]
+      },
+      {
+        "id": 202,
+        "title": "Business Intelligence Analyst",
+        "bannerImage": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=400&fit=crop",
+        "location": "Remote",
+        "salary": "$85,000 - $110,000",
+        "jobType": "Full-time",
+        "description": "Transform data into actionable business insights using BI tools and dashboards.",
+        "requirements": [
+          "3+ years of BI analyst experience",
+          "Expert in Tableau or Power BI",
+          "Strong SQL and database knowledge",
+          "Business acumen and analytical thinking",
+          "Bachelor's degree in Business or related field"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "CloudNine Systems",
+    "logo": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&h=200&fit=crop",
+    "location": "Austin, TX",
+    "website": "https://cloudnine.example.com",
+    "industry": "Cloud Computing",
+    "jobs": [
+      {
+        "id": 301,
+        "title": "Cloud Solutions Architect",
+        "bannerImage": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=400&fit=crop",
+        "location": "Austin, TX",
+        "salary": "$150,000 - $200,000",
+        "jobType": "Full-time",
+        "description": "Design and implement enterprise-level cloud solutions for our Fortune 500 clients.",
+        "requirements": [
+          "7+ years of cloud architecture experience",
+          "AWS, Azure, or GCP certifications",
+          "Experience with microservices architecture",
+          "Strong understanding of security best practices",
+          "Excellent client-facing skills"
+        ]
+      },
+      {
+        "id": 302,
+        "title": "Backend Developer",
+        "bannerImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=400&fit=crop",
+        "location": "Remote",
+        "salary": "$110,000 - $145,000",
+        "jobType": "Full-time",
+        "description": "Build scalable and efficient backend systems using Node.js and Python.",
+        "requirements": [
+          "4+ years of backend development experience",
+          "Proficiency in Node.js and Python",
+          "Experience with RESTful APIs and GraphQL",
+          "Database design and optimization skills",
+          "Understanding of microservices patterns"
+        ]
+      },
+      {
+        "id": 303,
+        "title": "Site Reliability Engineer",
+        "bannerImage": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop",
+        "location": "Austin, TX",
+        "salary": "$125,000 - $165,000",
+        "jobType": "Full-time",
+        "description": "Ensure the reliability and performance of our cloud infrastructure at scale.",
+        "requirements": [
+          "3+ years of SRE or related experience",
+          "Strong Linux/Unix administration skills",
+          "Experience with monitoring and observability tools",
+          "Knowledge of infrastructure as code (Terraform)",
+          "On-call experience"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "FinTech Innovations",
+    "logo": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=200&h=200&fit=crop",
+    "location": "Boston, MA",
+    "website": "https://fintech-innov.example.com",
+    "industry": "Financial Technology",
+    "jobs": [
+      {
+        "id": 401,
+        "title": "Full Stack Developer",
+        "bannerImage": "https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&h=400&fit=crop",
+        "location": "Boston, MA",
+        "salary": "$115,000 - $155,000",
+        "jobType": "Full-time",
+        "description": "Work on cutting-edge financial applications using modern tech stack.",
+        "requirements": [
+          "4+ years of full-stack development experience",
+          "Experience with React, Node.js, and PostgreSQL",
+          "Understanding of financial systems and regulations",
+          "Strong testing and debugging skills",
+          "Agile development experience"
+        ]
+      },
+      {
+        "id": 402,
+        "title": "Security Engineer",
+        "bannerImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=400&fit=crop",
+        "location": "Remote",
+        "salary": "$135,000 - $175,000",
+        "jobType": "Full-time",
+        "description": "Protect our financial platform and customer data from security threats.",
+        "requirements": [
+          "5+ years of security engineering experience",
+          "Knowledge of security frameworks and compliance standards",
+          "Experience with penetration testing and vulnerability assessment",
+          "Strong understanding of cryptography",
+          "Security certifications (CISSP, CEH) preferred"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "HealthTech Solutions",
+    "logo": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=200&h=200&fit=crop",
+    "location": "Seattle, WA",
+    "website": "https://healthtech.example.com",
+    "industry": "Healthcare Technology",
+    "jobs": [
+      {
+        "id": 501,
+        "title": "Mobile App Developer",
+        "bannerImage": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=400&fit=crop",
+        "location": "Seattle, WA",
+        "salary": "$105,000 - $140,000",
+        "jobType": "Full-time",
+        "description": "Build mobile applications that help improve patient care and healthcare delivery.",
+        "requirements": [
+          "3+ years of mobile development experience",
+          "Proficiency in React Native or Flutter",
+          "Experience with healthcare applications",
+          "Understanding of HIPAA compliance",
+          "Published apps in App Store and Google Play"
+        ]
+      },
+      {
+        "id": 502,
+        "title": "Product Manager",
+        "bannerImage": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=400&fit=crop",
+        "location": "Hybrid",
+        "salary": "$120,000 - $160,000",
+        "jobType": "Full-time",
+        "description": "Lead product development for our healthcare platform from concept to launch.",
+        "requirements": [
+          "5+ years of product management experience",
+          "Healthcare industry knowledge",
+          "Strong analytical and strategic thinking",
+          "Excellent stakeholder management skills",
+          "MBA or relevant advanced degree preferred"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "EduTech Learning",
+    "logo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=200&h=200&fit=crop",
+    "location": "Denver, CO",
+    "website": "https://edutech.example.com",
+    "industry": "Education Technology",
+    "jobs": [
+      {
+        "id": 601,
+        "title": "Frontend Engineer",
+        "bannerImage": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=400&fit=crop",
+        "location": "Remote",
+        "salary": "$95,000 - $130,000",
+        "jobType": "Full-time",
+        "description": "Create engaging educational experiences through innovative web applications.",
+        "requirements": [
+          "3+ years of frontend development experience",
+          "Expert in React and modern JavaScript",
+          "Experience with educational platforms",
+          "Strong focus on accessibility",
+          "Passion for education and learning"
+        ]
+      },
+      {
+        "id": 602,
+        "title": "Content Designer",
+        "bannerImage": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&h=400&fit=crop",
+        "location": "Denver, CO",
+        "salary": "$70,000 - $95,000",
+        "jobType": "Part-time",
+        "description": "Design and develop educational content that engages and inspires learners.",
+        "requirements": [
+          "2+ years of instructional design experience",
+          "Experience creating digital learning content",
+          "Understanding of learning theories and pedagogy",
+          "Proficiency in content creation tools",
+          "Excellent writing and communication skills"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "GreenEnergy Tech",
+    "logo": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=200&h=200&fit=crop",
+    "location": "Portland, OR",
+    "website": "https://greenenergy.example.com",
+    "industry": "Renewable Energy",
+    "jobs": [
+      {
+        "id": 701,
+        "title": "IoT Engineer",
+        "bannerImage": "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&h=400&fit=crop",
+        "location": "Portland, OR",
+        "salary": "$110,000 - $145,000",
+        "jobType": "Full-time",
+        "description": "Develop IoT solutions for smart energy management systems.",
+        "requirements": [
+          "4+ years of IoT development experience",
+          "Experience with embedded systems and sensors",
+          "Knowledge of MQTT, CoAP, and other IoT protocols",
+          "Understanding of energy systems",
+          "Proficiency in C/C++ and Python"
+        ]
+      },
+      {
+        "id": 702,
+        "title": "Data Engineer",
+        "bannerImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop",
+        "location": "Remote",
+        "salary": "$115,000 - $150,000",
+        "jobType": "Full-time",
+        "description": "Build data pipelines to process and analyze energy consumption data.",
+        "requirements": [
+          "3+ years of data engineering experience",
+          "Expert in SQL and data modeling",
+          "Experience with Apache Spark and Kafka",
+          "Cloud platform experience (AWS, Azure, GCP)",
+          "Bachelor's degree in Computer Science or related field"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "GameDev Studios",
+    "logo": "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200&h=200&fit=crop",
+    "location": "Los Angeles, CA",
+    "website": "https://gamedev.example.com",
+    "industry": "Gaming",
+    "jobs": [
+      {
+        "id": 801,
+        "title": "Game Developer",
+        "bannerImage": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=400&fit=crop",
+        "location": "Los Angeles, CA",
+        "salary": "$90,000 - $130,000",
+        "jobType": "Full-time",
+        "description": "Create immersive gaming experiences using Unity or Unreal Engine.",
+        "requirements": [
+          "3+ years of game development experience",
+          "Proficiency in Unity or Unreal Engine",
+          "Strong C# or C++ programming skills",
+          "Understanding of game design principles",
+          "Portfolio of shipped games"
+        ]
+      },
+      {
+        "id": 802,
+        "title": "3D Artist",
+        "bannerImage": "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=800&h=400&fit=crop",
+        "location": "Hybrid",
+        "salary": "$75,000 - $105,000",
+        "jobType": "Contract",
+        "description": "Create stunning 3D models and environments for our upcoming game titles.",
+        "requirements": [
+          "3+ years of 3D modeling experience",
+          "Expert in Maya, Blender, or 3ds Max",
+          "Strong understanding of PBR workflows",
+          "Experience with game engines",
+          "Strong artistic portfolio"
+        ]
+      }
+    ]
+  }
+]
