@@ -1,76 +1,79 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import {
+  getAuth,
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  updateProfile as firebaseUpdateProfile,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+} from 'firebase/auth';
+import app from '../firebase/firebase.config.js';
 
-const AuthContext = createContext(null);
+export const AuthContext = createContext(null);
+const auth = getAuth(app);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) setUser(JSON.parse(storedUser));
-    setIsLoading(false);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        setUser({
+          uid: currentUser.uid,
+          name: currentUser.displayName,
+          email: currentUser.email,
+          photoURL: currentUser.photoURL,
+        });
+      } else {
+        setUser(null);
+      }
+      setIsLoading(false);
+    });
+
+    return () => unsubscribe();
   }, []);
 
-  const login = async (email, password) => {
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-    const foundUser = users.find((u) => u.email === email && u.password === password);
-    if (foundUser) {
-      const userData = { name: foundUser.name, email: foundUser.email, photoURL: foundUser.photoURL };
-      setUser(userData);
-      localStorage.setItem('user', JSON.stringify(userData));
-      return userData;
-    }
-    throw new Error('Invalid email or password');
-  };
-
   const register = async (name, email, password, photoURL = '') => {
-    const hasUpperCase = /[A-Z]/.test(password);
-    const hasLowerCase = /[a-z]/.test(password);
-    const isLongEnough = password.length >= 6;
-
-    if (!hasUpperCase) throw new Error('Password must contain at least one uppercase letter');
-    if (!hasLowerCase) throw new Error('Password must contain at least one lowercase letter');
-    if (!isLongEnough) throw new Error('Password must be at least 6 characters long');
-
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-    if (users.some((u) => u.email === email)) throw new Error('User with this email already exists');
-
-    const newUser = { name, email, photoURL, password };
-    users.push(newUser);
-    localStorage.setItem('users', JSON.stringify(users));
-
-    const userData = { name, email, photoURL };
-    setUser(userData);
-    localStorage.setItem('user', JSON.stringify(userData));
-    return userData;
+    // Password validation is handled by Firebase, but we can add client checks if needed
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    await firebaseUpdateProfile(userCredential.user, {
+      displayName: name,
+      photoURL: photoURL,
+    });
+    // The onAuthStateChanged listener will automatically update the user state
+    return userCredential.user;
   };
 
-  const loginWithGoogle = async () => {
-    const googleUser = { name: 'Google User', email: 'google.user@example.com', photoURL: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop' };
-    setUser(googleUser);
-    localStorage.setItem('user', JSON.stringify(googleUser));
-    return googleUser;
+  const login = (email, password) => {
+    return signInWithEmailAndPassword(auth, email, password);
+  };
+
+  const loginWithGoogle = () => {
+    const googleProvider = new GoogleAuthProvider();
+    return signInWithPopup(auth, googleProvider);
   };
 
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
+    return signOut(auth);
   };
 
   const updateProfile = async (name, photoURL = '') => {
-    if (!user) throw new Error('No user logged in');
-    const updatedUser = { ...user, name, photoURL };
-    setUser(updatedUser);
-    localStorage.setItem('user', JSON.stringify(updatedUser));
+    if (!auth.currentUser) throw new Error('No user logged in');
 
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-    const idx = users.findIndex((u) => u.email === user.email);
-    if (idx !== -1) {
-      users[idx] = { ...users[idx], name, photoURL };
-      localStorage.setItem('users', JSON.stringify(users));
-    }
-    return updatedUser;
+    await firebaseUpdateProfile(auth.currentUser, {
+      displayName: name,
+      photoURL: photoURL,
+    });
+    
+    // Manually update local user state to reflect changes immediately
+    setUser(prevUser => ({
+        ...prevUser,
+        name: name,
+        photoURL: photoURL
+    }));
   };
 
   return (

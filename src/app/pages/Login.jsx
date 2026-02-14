@@ -11,7 +11,7 @@ export function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { login, loginWithGoogle } = useAuth();
+  const { signIn, googleSignIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -25,11 +25,17 @@ export function Login() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await login(email, password);
+      await signIn(email, password);
       toast.success('Login successful!');
       navigate(from, { replace: true });
     } catch (err) {
-      toast.error(err.message || 'Failed to login');
+      let errorMessage = 'Failed to login';
+      if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+        errorMessage = 'Invalid email or password.';
+      } else if (err.code === 'auth/invalid-email') {
+        errorMessage = 'Invalid email format.';
+      }
+      toast.error(errorMessage);
     } finally {
       setIsLoading(false);
     }
@@ -38,7 +44,7 @@ export function Login() {
   const handleGoogleLogin = async () => {
     setIsLoading(true);
     try {
-      await loginWithGoogle();
+      await googleSignIn();
       toast.success('Logged in with Google!');
       navigate(from, { replace: true });
     } catch (err) {

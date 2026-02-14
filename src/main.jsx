@@ -29,7 +29,7 @@
     // eslint-disable-next-line no-console
     console.error('Failed to load app:', err);
     root.render(
-      React.createElement('pre', { style: { color: 'red', padding: 20 } }, String(err))
+      <pre style={{ color: 'red', padding: 20 }}>{String(err)}</pre>
     );
   });
   

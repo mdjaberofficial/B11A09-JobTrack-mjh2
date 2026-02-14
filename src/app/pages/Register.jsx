@@ -25,6 +25,7 @@ export function Register() {
     const hasUpperCase = /[A-Z]/.test(pwd);
     const hasLowerCase = /[a-z]/.test(pwd);
     const isLongEnough = pwd.length >= 6;
+
     if (!hasUpperCase) return 'Password must contain at least one uppercase letter';
     if (!hasLowerCase) return 'Password must contain at least one lowercase letter';
     if (!isLongEnough) return 'Password must be at least 6 characters long';
@@ -39,15 +40,14 @@ export function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const error = validatePassword(password);
-    if (error) {
-      setPasswordError(error);
-      toast.error(error);
+    const validationError = validatePassword(password);
+    if (validationError) {
+      toast.error(validationError);
       return;
     }
     setIsLoading(true);
     try {
-      await register(name, email, photoURL, password);
+      await register(name, email, password, photoURL);
       toast.success('Registration successful!');
       navigate('/');
     } catch (err) {
