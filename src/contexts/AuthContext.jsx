@@ -37,13 +37,23 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = async (name, email, password, photoURL = '') => {
-    // Password validation is handled by Firebase, but we can add client checks if needed
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    
+    // 1. Update Profile on Firebase
     await firebaseUpdateProfile(userCredential.user, {
       displayName: name,
       photoURL: photoURL,
     });
-    // The onAuthStateChanged listener will automatically update the user state
+
+    // 2. CRITICAL FIX: Manually update local state immediately
+    // This ensures the profile picture shows up without needing a refresh
+    setUser({
+        uid: userCredential.user.uid,
+        email: email,
+        name: name,
+        photoURL: photoURL
+    });
+
     return userCredential.user;
   };
 
@@ -51,7 +61,7 @@ export function AuthProvider({ children }) {
     return signInWithEmailAndPassword(auth, email, password);
   };
 
-  const loginWithGoogle = () => {
+  const googleSignIn = () => {
     const googleProvider = new GoogleAuthProvider();
     return signInWithPopup(auth, googleProvider);
   };
@@ -68,7 +78,7 @@ export function AuthProvider({ children }) {
       photoURL: photoURL,
     });
     
-    // Manually update local user state to reflect changes immediately
+    // Update local state immediately here as well
     setUser(prevUser => ({
         ...prevUser,
         name: name,
@@ -77,7 +87,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, loginWithGoogle, logout, updateProfile, isLoading }}>
+    <AuthContext.Provider value={{ user, login, register, googleSignIn, logout, updateProfile, isLoading }}>
       {children}
     </AuthContext.Provider>
   );
